@@ -16,6 +16,17 @@ body {
   cursor: auto;
 }
 
+@media (max-width: 640px) {
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  #tsparticles {
+    display: none;
+  }
+}
+
 button {
   outline: none !important;
   border: none;

@@ -30,10 +30,10 @@ const CTASection = () => {
   }, [isInView]);
 
   return (
-    <section ref={ref} className="relative py-24 px-6">
+    <section ref={ref} className="relative py-16 sm:py-24 px-4 sm:px-6">
       <div className="container mx-auto relative z-10">
         <motion.div
-          className="glass rounded-3xl p-12 md:p-16 text-center relative overflow-hidden"
+          className="glass rounded-3xl p-6 sm:p-12 md:p-16 text-center relative overflow-hidden"
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
@@ -50,19 +50,19 @@ const CTASection = () => {
 
           <div className="relative z-10">
             <motion.div
-              className="text-6xl md:text-8xl font-bold gradient-text mb-4"
+              className="text-4xl sm:text-6xl md:text-8xl font-bold gradient-text mb-4"
               initial={{ scale: 0 }}
               animate={isInView ? { scale: 1 } : {}}
               transition={{ type: 'spring', stiffness: 100 }}
             >
               {count.toLocaleString()}+
             </motion.div>
-            <p className="text-2xl text-slate-600 mb-8">Tech professionals hired</p>
+            <p className="text-lg sm:text-2xl text-slate-600 mb-8">Tech professionals hired</p>
 
-            <h2 className="text-4xl md:text-6xl font-bold mb-6 text-slate-900">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6 text-slate-900">
               Ready to <span className="gradient-text">Transform</span> Your Career?
             </h2>
-            <p className="text-xl text-slate-600 mb-10 max-w-2xl mx-auto">
+            <p className="text-base sm:text-xl text-slate-600 mb-10 max-w-2xl mx-auto">
               Join thousands of successful candidates who used our AI platform to land their dream jobs
             </p>
 

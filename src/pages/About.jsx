@@ -1,139 +1,269 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Users, Sparkles, Trophy, Layers, Rocket, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Target, Zap, Users, Github, Linkedin, Mail, Instagram } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-
-const teamMembers = [
-  {
-    name: 'Bharath Kumar P',
-    role: 'Team Lead',
-    bio: 'Drives product direction and architecture decisions, coordinating frontend-backend integration and final delivery quality.',
-    image: '/team/bharath-kumar-p.jpg',
-    accent: 'from-blue-600 to-cyan-500',
-    ribbon: 'Leadership & System Design',
-  },
-  {
-    name: 'Nathikeshika',
-    role: 'Team Member',
-    bio: 'Focused on UX refinement, interaction flow, and interface consistency to keep the product intuitive and polished.',
-    image: '/team/nathikeshika.jpg',
-    accent: 'from-cyan-600 to-sky-500',
-    ribbon: 'UX & Experience Flow',
-  },
-  {
-    name: 'Karthickvelan',
-    role: 'Team Member',
-    bio: 'Strengthened backend reliability through stable API behavior, validation logic, and scalable feature implementation.',
-    image: '/team/karthickvelan.jpg',
-    accent: 'from-indigo-600 to-blue-500',
-    ribbon: 'Backend Reliability',
-  },
-];
-
-const cardVariants = {
-  hidden: (index) => ({
-    opacity: 0,
-    x: index % 2 === 0 ? -90 : 90,
-    y: 30,
-    rotate: index % 2 === 0 ? -2 : 2,
-  }),
-  visible: {
-    opacity: 1,
-    x: 0,
-    y: 0,
-    rotate: 0,
-    transition: {
-      duration: 0.8,
-      ease: 'easeOut',
-    },
-  },
-};
+import GlassCard from '../components/GlassCard';
+import MagneticButton from '../components/MagneticButton';
 
 const About = () => {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[radial-gradient(circle_at_15%_20%,rgba(59,130,246,0.18),transparent_35%),radial-gradient(circle_at_85%_8%,rgba(56,189,248,0.2),transparent_30%),linear-gradient(to_bottom,#f8fbff_0%,#f3f8ff_42%,#eef5ff_100%)]">
+    <div className="relative min-h-screen overflow-hidden">
       <Header />
 
-      <section className="relative pt-28 pb-16 px-6">
-        <div className="absolute inset-0 pointer-events-none opacity-30">
-          <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-blue-500 blur-[120px]" />
-          <div className="absolute top-12 right-4 w-80 h-80 rounded-full bg-cyan-300 blur-[130px]" />
-          <div className="absolute bottom-8 left-1/2 w-[28rem] h-[28rem] -translate-x-1/2 rounded-full bg-sky-200 blur-[135px]" />
-        </div>
+      {/* Hero Section */}
+      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20 sm:pt-24">
+        <motion.div
+          className="absolute inset-0 opacity-20"
+        >
+          <div className="absolute top-20 left-20 w-64 h-64 bg-blue-600 rounded-full filter blur-[100px] animate-glow-pulse" />
+          <div className="absolute bottom-20 right-20 w-96 h-96 bg-blue-400 rounded-full filter blur-[120px] animate-glow-pulse" />
+          <div className="absolute top-1/2 left-1/2 w-80 h-80 bg-cyan-400 rounded-full filter blur-[100px] animate-glow-pulse" />
+        </motion.div>
 
-        <div className="container mx-auto max-w-6xl relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <motion.div
-            className="glass rounded-[2rem] border border-blue-200/60 p-8 md:p-12 mb-10 shadow-[0_20px_60px_rgba(30,64,175,0.12)]"
-            initial={{ opacity: 0, y: 40 }}
+            className="text-center max-w-3xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
+            transition={{ duration: 0.8 }}
           >
-            <div className="flex flex-wrap items-center gap-3 mb-6">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/60 px-4 py-2 text-sm text-slate-700 border border-white/70">
-                <Sparkles className="w-4 h-4 text-blue-600" />
-                Meet The Team
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/60 px-4 py-2 text-sm text-slate-700 border border-white/70">
-                <Users className="w-4 h-4 text-blue-600" />
-                3 Members
-              </span>
-            </div>
-
-            <h1 className="text-4xl md:text-6xl font-black text-slate-900 leading-tight mb-4 tracking-tight">
-              We Built This Together.
-              <span className="block bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-500 bg-clip-text text-transparent">About Our Team</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+              <span className="gradient-text">Empowering Job</span>
+              <br />
+              <span className="gradient-text">Seekers with AI</span>
             </h1>
 
-            <p className="text-slate-600 max-w-3xl text-base md:text-lg leading-relaxed">
-              We are a focused 3-member team behind the AI Powered Resume Analyzer. Our mission is simple:
-              convert resume data into actionable insights and make interview preparation smarter, faster, and more confident.
+            <p className="text-base sm:text-lg lg:text-xl text-slate-600 mb-10 max-w-2xl mx-auto">
+              We're building intelligent tools that transform how professionals prepare for interviews and land their dream jobs. Every feature is crafted with passion and precision.
             </p>
 
-            <div className="grid sm:grid-cols-3 gap-4 mt-8">
-              <StatTile icon={Layers} value="Full-Stack" label="Build Approach" />
-              <StatTile icon={ShieldCheck} value="Reliable" label="API + Data Flow" />
-              <StatTile icon={Rocket} value="Review-Ready" label="Presentation Quality" />
+            <div className="flex flex-wrap gap-4 justify-center">
+              <Link to="/resume-analyzer">
+                <MagneticButton variant="primary">
+                  Explore
+                </MagneticButton>
+              </Link>
             </div>
           </motion.div>
+        </div>
+      </section>
 
-          <div className="grid lg:grid-cols-3 gap-6 md:gap-8">
-            {teamMembers.map((member, index) => (
-              <MemberCard key={member.name} member={member} index={index} />
+
+      {/* Core Values Section */}
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6">
+        <div className="container mx-auto relative z-10">
+          <motion.div
+            className="text-center mb-12 sm:mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <h2 className="text-3xl sm:text-5xl font-bold mb-4">
+              <span className="gradient-text">Why We Built This</span>
+            </h2>
+            <p className="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto">
+              Job seekers deserve tools that are fair, transparent, and effective. We combine AI intelligence with human insight to empower careers.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-4 sm:gap-6 max-w-6xl mx-auto">
+            {[
+              {
+                icon: Target,
+                title: 'Precision-Focused',
+                description: 'Our AI detects what recruiters are looking for and helps you align your resume perfectly.',
+                color: 'from-blue-600 to-blue-400',
+              },
+              {
+                icon: Zap,
+                title: 'Instant Feedback',
+                description: 'Real-time insights empower immediate improvement. No waiting for expert reviews.',
+                color: 'from-cyan-600 to-cyan-400',
+              },
+              {
+                icon: Users,
+                title: 'Accessible',
+                description: 'Professional-grade analysis made accessible to everyone, regardless of budget.',
+                color: 'from-blue-500 to-cyan-400',
+              },
+            ].map((value, index) => (
+              <GlassCard key={index} delay={index * 0.1}>
+                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${value.color} flex items-center justify-center mb-6`}>
+                  <value.icon className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold mb-3 text-slate-900">{value.title}</h3>
+                <p className="text-slate-600 leading-relaxed">{value.description}</p>
+              </GlassCard>
             ))}
           </div>
+        </div>
+      </section>
 
+
+      {/* Developer Section */}
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6">
+        <div className="container mx-auto max-w-6xl relative z-10">
           <motion.div
-            className="glass rounded-[2rem] border border-blue-200/50 p-8 md:p-10 mt-12"
-            initial={{ opacity: 0, y: 35 }}
+            className="text-center mb-12 sm:mb-16"
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.65 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
           >
-            <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-6 tracking-tight">How We Worked</h3>
-            <div className="grid md:grid-cols-3 gap-5 text-slate-700">
-              <div className="rounded-2xl bg-white/65 p-5 border border-white/80 hover:shadow-lg transition-shadow duration-300">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-blue-400 flex items-center justify-center mb-4">
-                  <Layers className="w-5 h-5 text-white" />
-                </div>
-                <h3 className="font-bold text-slate-900 mb-1">Full-Stack Delivery</h3>
-                <p className="text-sm leading-relaxed">Coordinated frontend and backend development to deliver one seamless end-to-end product flow.</p>
-              </div>
+            <h2 className="text-3xl sm:text-5xl font-bold mb-4">
+              <span className="gradient-text">Meet The Creator</span>
+            </h2>
+            <p className="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto">
+              The visionary behind ResumeIQ
+            </p>
+          </motion.div>
 
-              <div className="rounded-2xl bg-white/65 p-5 border border-white/80 hover:shadow-lg transition-shadow duration-300">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-600 to-blue-500 flex items-center justify-center mb-4">
-                  <Trophy className="w-5 h-5 text-white" />
-                </div>
-                <h3 className="font-bold text-slate-900 mb-1">Review-Ready Focus</h3>
-                <p className="text-sm leading-relaxed">Built with measurable outputs and structured modules to present clearly in academic project reviews.</p>
-              </div>
+          <GlassCard>
+            <div className="grid md:grid-cols-5 gap-8">
+              {/* Image Section */}
+              <motion.div
+                className="md:col-span-2 flex items-center justify-center"
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+              >
+                <img
+                  src="/team/bharath-kumar-p.jpg"
+                  alt="Bharath Kumar P"
+                  className="w-full aspect-square max-w-sm rounded-2xl object-cover border-2 border-blue-300/40 shadow-lg"
+                />
+              </motion.div>
 
-              <div className="rounded-2xl bg-white/65 p-5 border border-white/80 hover:shadow-lg transition-shadow duration-300">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-700 to-cyan-500 flex items-center justify-center mb-4">
-                  <Sparkles className="w-5 h-5 text-white" />
+              {/* Profile Content */}
+              <motion.div
+                className="md:col-span-3 flex flex-col justify-center"
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: 0.2 }}
+              >
+                <h3 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-4 leading-tight">
+                  Bharath Kumar P
+                </h3>
+
+                <p className="text-base sm:text-lg text-slate-600 mb-6 leading-relaxed">
+                  Full-stack developer with a passion for creating intelligent solutions. Expert in frontend design, backend architecture, and AI integration. Built ResumeIQ to help talented professionals showcase their true potential.
+                </p>
+
+                <div className="grid grid-cols-2 gap-4 mb-8">
+                  {[
+                    { label: 'Languages', value: 'Python, JavaScript, React' },
+                    { label: 'Expertise', value: 'Full-Stack & AI/ML' },
+                  ].map((skill, idx) => (
+                    <motion.div
+                      key={idx}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: idx * 0.1 }}
+                      className="rounded-xl glass p-4 border border-blue-200/30"
+                    >
+                      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">{skill.label}</p>
+                      <p className="text-sm font-medium text-slate-900">{skill.value}</p>
+                    </motion.div>
+                  ))}
                 </div>
-                <h3 className="font-bold text-slate-900 mb-1">Modern Experience</h3>
-                <p className="text-sm leading-relaxed">Used glassmorphism and layered motion to keep the interface elegant, immersive, and memorable.</p>
+
+                <motion.div
+                  className="flex flex-wrap gap-3"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: 0.4 }}
+                >
+                  <motion.a
+                    href="https://github.com/bharath727723eucd009"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-blue-400 text-white font-semibold shadow-lg hover:shadow-xl transition-shadow"
+                  >
+                    <Github className="w-5 h-5" />
+                    GitHub
+                  </motion.a>
+                  <motion.a
+                    href="https://www.instagram.com/__._.bharath._._/?hl=en"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="flex items-center gap-2 px-6 py-3 rounded-full glass border-2 border-blue-200 text-slate-700 font-semibold hover:bg-blue-50 transition-colors"
+                  >
+                    <Instagram className="w-5 h-5" />
+                    Instagram
+                  </motion.a>
+                  <motion.a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="flex items-center gap-2 px-6 py-3 rounded-full glass border-2 border-blue-200 text-slate-700 font-semibold hover:bg-blue-50 transition-colors"
+                  >
+                    <Linkedin className="w-5 h-5" />
+                    LinkedIn
+                  </motion.a>
+                  <motion.a
+                    href="mailto:bharathkumarpudumai@gmail.com"
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="flex items-center gap-2 px-6 py-3 rounded-full glass border-2 border-cyan-200 text-slate-700 font-semibold hover:bg-blue-50 transition-colors"
+                  >
+                    <Mail className="w-5 h-5" />
+                    Contact
+                  </motion.a>
+                </motion.div>
+              </motion.div>
+            </div>
+          </GlassCard>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6">
+        <div className="container mx-auto relative z-10">
+          <motion.div
+            className="glass rounded-3xl p-6 sm:p-12 md:p-16 text-center relative overflow-hidden"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-br from-blue-600/20 via-blue-400/20 to-cyan-400/20"
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.3, 0.5, 0.3],
+              }}
+              transition={{ duration: 4, repeat: Infinity }}
+            />
+
+            <div className="relative z-10">
+              <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6 text-slate-900">
+                Ready to <span className="gradient-text">Transform</span> Your Career?
+              </h2>
+              <p className="text-base sm:text-xl text-slate-600 mb-10 max-w-2xl mx-auto">
+                Join thousands of professionals using ResumeIQ to land their dream jobs
+              </p>
+
+              <div className="flex flex-wrap gap-4 justify-center">
+                <Link to="/resume-analyzer">
+                  <MagneticButton variant="primary">
+                    Start Free Analysis
+                  </MagneticButton>
+                </Link>
+                <MagneticButton variant="secondary">
+                  View Pricing
+                </MagneticButton>
               </div>
             </div>
           </motion.div>
@@ -142,69 +272,6 @@ const About = () => {
 
       <Footer />
     </div>
-  );
-};
-
-const StatTile = ({ icon: Icon, value, label }) => {
-  return (
-    <motion.div
-      className="rounded-2xl border border-white/80 bg-white/65 px-4 py-4"
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.2 }}
-    >
-      <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mb-3">
-        <Icon className="w-4 h-4 text-white" />
-      </div>
-      <p className="text-slate-900 font-extrabold text-lg leading-none">{value}</p>
-      <p className="text-slate-500 text-xs uppercase tracking-wide mt-1">{label}</p>
-    </motion.div>
-  );
-};
-
-const MemberCard = ({ member, index }) => {
-  const [imgLoaded, setImgLoaded] = useState(true);
-
-  return (
-    <motion.article
-      className="glass rounded-[1.8rem] border border-blue-200/60 p-6 md:p-7 group relative overflow-hidden shadow-[0_18px_36px_rgba(15,23,42,0.08)]"
-      custom={index}
-      variants={cardVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
-      whileHover={{ y: -10, scale: 1.015 }}
-    >
-      <div className={`absolute -right-14 -top-14 w-40 h-40 rounded-full bg-gradient-to-br ${member.accent} opacity-30 blur-2xl transition-transform duration-500 group-hover:scale-125`} />
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.15),rgba(255,255,255,0.03))] pointer-events-none" />
-
-      <div className="relative z-10">
-        <div className="mb-5 flex items-start justify-between gap-3">
-          {imgLoaded ? (
-            <img
-              src={member.image}
-              alt={member.name}
-              className="w-28 h-28 rounded-2xl object-cover border border-blue-100 shadow-lg"
-              onError={() => setImgLoaded(false)}
-            />
-          ) : (
-            <div className={`w-28 h-28 rounded-2xl bg-gradient-to-br ${member.accent} shadow-lg flex items-center justify-center text-white text-2xl font-black`}>
-              {member.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}
-            </div>
-          )}
-
-          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] px-3 py-1.5 rounded-full bg-white/70 border border-white/80 text-slate-600">
-            {member.ribbon}
-          </span>
-        </div>
-
-        <h2 className="text-[1.65rem] font-black text-slate-900 mb-1 tracking-tight">{member.name}</h2>
-        <p className="inline-flex items-center text-xs font-semibold tracking-wide uppercase px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 mb-4">
-          {member.role}
-        </p>
-
-        <p className="text-slate-600 leading-relaxed text-[15px]">{member.bio}</p>
-      </div>
-    </motion.article>
   );
 };
 

@@ -34,7 +34,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 py-12">
+    <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
       <motion.div
         className="w-full max-w-md"
         initial={{ opacity: 0, y: 20 }}
@@ -48,9 +48,9 @@ const Login = () => {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.1 }}
           >
-            <div className="flex items-center justify-center gap-3 mb-2">
-              <img src="/logo.png" alt="Logo" className="w-16 h-16" />
-              <h1 className="text-3xl font-bold">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 mb-2">
+              <img src="/logo.png" alt="Logo" className="w-14 h-14 sm:w-16 sm:h-16" />
+              <h1 className="text-2xl sm:text-3xl font-bold text-center sm:text-left">
                 <span className="gradient-text">AI Powered Resume Analyzer</span>
               </h1>
             </div>
@@ -60,7 +60,7 @@ const Login = () => {
 
         {/* Form Card */}
         <motion.div
-          className="glass rounded-2xl p-8 shadow-xl"
+          className="glass rounded-2xl p-6 sm:p-8 shadow-xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}

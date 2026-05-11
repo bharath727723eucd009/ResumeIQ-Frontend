@@ -25,21 +25,21 @@ const TestimonialsSection = () => {
   ];
 
   return (
-    <section className="relative py-24 px-6 overflow-hidden">
+    <section className="relative py-16 sm:py-24 px-4 sm:px-6 overflow-hidden">
       <div className="container mx-auto relative z-10">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-5xl font-bold mb-4">
+          <h2 className="text-3xl sm:text-5xl font-bold mb-4">
             <span className="gradient-text">Success Stories</span>
           </h2>
-          <p className="text-xl text-slate-600">Join thousands who landed their dream jobs</p>
+          <p className="text-base sm:text-xl text-slate-600">Join thousands who landed their dream jobs</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-4 sm:gap-6 max-w-6xl mx-auto">
           {testimonials.map((testimonial, index) => (
             <ParallaxSection key={index} speed={index % 2 === 0 ? 0.3 : -0.3}>
               <motion.div

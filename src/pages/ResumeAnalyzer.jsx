@@ -295,15 +295,6 @@ const ResumeAnalyzer = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
           >
-            <motion.div
-              className="inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-6"
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-            >
-              <Sparkles className="w-4 h-4 text-blue-600" />
-              <span className="text-sm text-slate-700">AI-Powered Analysis</span>
-            </motion.div>
             <motion.h1
               className="text-5xl font-bold mb-4"
               initial={{ opacity: 0, y: 20 }}

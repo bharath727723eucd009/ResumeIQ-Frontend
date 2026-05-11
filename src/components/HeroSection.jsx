@@ -11,7 +11,7 @@ const HeroSection = () => {
   const rotate = useTransform(scrollY, [0, 500], [0, 10]);
 
   return (
-    <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden pt-24">
+    <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden pt-20 sm:pt-24">
       <motion.div
         className="absolute inset-0 opacity-20"
         style={{ y: y1 }}
@@ -21,22 +21,14 @@ const HeroSection = () => {
         <div className="absolute top-1/2 left-1/2 w-80 h-80 bg-cyan-400 rounded-full filter blur-[100px] animate-glow-pulse" />
       </motion.div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <motion.div
-              className="inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-6"
-              whileHover={{ scale: 1.05 }}
-            >
-              <Sparkles className="w-4 h-4 text-blue-600" />
-              <span className="text-sm text-slate-700">AI-Powered Career Platform</span>
-            </motion.div>
-
-            <h1 className="text-6xl lg:text-8xl font-bold mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-8xl font-bold mb-6 leading-tight">
               <span className="gradient-text">Land Your</span>
               <br />
               <span className="gradient-text">Dream Job</span>
@@ -44,7 +36,7 @@ const HeroSection = () => {
               <span className="text-slate-900">with AI</span>
             </h1>
 
-            <p className="text-xl text-slate-600 mb-8 max-w-xl">
+            <p className="text-base sm:text-lg lg:text-xl text-slate-600 mb-8 max-w-xl">
               Get instant resume analysis, AI-powered interview coaching, and personalized skill gap insights to ace your next tech interview.
             </p>
 
@@ -59,7 +51,7 @@ const HeroSection = () => {
               </MagneticButton>
             </div>
 
-            <div className="flex gap-8 mt-12">
+            <div className="flex flex-wrap gap-6 sm:gap-8 mt-12">
               <div>
                 <div className="text-3xl font-bold gradient-text">10K+</div>
                 <div className="text-sm text-slate-500">Users Hired</div>
@@ -83,12 +75,12 @@ const HeroSection = () => {
             transition={{ duration: 1, delay: 0.3 }}
           >
             <div className="relative animate-float">
-              <div className="glass rounded-3xl px-2 py-2.5 md:px-2.5 md:py-3 neon-glow shadow-xl flex items-center justify-center">
+              <div className="glass rounded-3xl px-2 py-2.5 md:px-2.5 md:py-3 neon-glow shadow-xl flex items-center justify-center overflow-hidden">
                 <AIAnalysisAnimation />
               </div>
               
               <motion.div
-                className="absolute -top-6 -right-6 glass rounded-2xl p-4 shadow-lg"
+                className="absolute -top-4 -right-2 sm:-top-6 sm:-right-6 glass rounded-2xl p-3 sm:p-4 shadow-lg"
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 3, repeat: Infinity }}
               >

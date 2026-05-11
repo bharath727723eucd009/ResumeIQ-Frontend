@@ -12,6 +12,8 @@ import CoverLetter from './pages/CoverLetter';
 import ScoreTracker from './pages/ScoreTracker';
 import VirtualAssessment from './pages/VirtualAssessment';
 import About from './pages/About';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
 import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
@@ -49,6 +51,8 @@ function App() {
             <Route path="/score-tracker" element={<ProtectedRoute><ScoreTracker /></ProtectedRoute>} />
             <Route path="/virtual-assessment" element={<VirtualAssessment />} />
             <Route path="/about" element={<About />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-of-service" element={<TermsOfService />} />
           </Routes>
         </div>
       </CursorProvider>

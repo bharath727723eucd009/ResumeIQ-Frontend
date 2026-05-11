@@ -50,24 +50,24 @@ const FeaturesSection = () => {
   ];
 
   return (
-    <section className="relative py-24 px-6">
+    <section className="relative py-16 sm:py-24 px-4 sm:px-6">
       <div className="container mx-auto relative z-10">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl font-bold mb-4">
+          <h2 className="text-3xl sm:text-5xl font-bold mb-4">
             <span className="gradient-text">Powerful Features</span>
           </h2>
-          <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto">
             Everything you need to land your dream tech job, powered by cutting-edge AI
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-4 sm:gap-6 max-w-6xl mx-auto">
           {features.map((feature, index) => (
             <GlassCard key={index} delay={index * 0.1}>
               <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-6`}>

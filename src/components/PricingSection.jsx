@@ -120,7 +120,7 @@ export default function PricingSection() {
   };
 
   return (
-    <section ref={sectionRef} className="py-28 px-6 bg-slate-50 relative overflow-hidden">
+    <section ref={sectionRef} className="py-16 sm:py-28 px-4 sm:px-6 bg-slate-50 relative overflow-hidden">
 
       {/* Blue ambient blobs — matches app UI */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-64 bg-blue-100/50 rounded-full blur-3xl pointer-events-none" />
@@ -130,7 +130,7 @@ export default function PricingSection() {
 
         {/* Header */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.55 }}
@@ -140,7 +140,7 @@ export default function PricingSection() {
             Pricing
           </div>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-4 leading-tight">
             Simple,{' '}
             <span className="gradient-text">Transparent</span>{' '}
             Pricing
@@ -199,7 +199,7 @@ export default function PricingSection() {
         </motion.div>
 
         {/* Cards */}
-        <div className="grid md:grid-cols-3 gap-6 items-stretch">
+        <div className="grid md:grid-cols-3 gap-4 sm:gap-6 items-stretch">
           {PLANS.map((plan, i) => {
             const price = annual ? plan.annualPrice : plan.monthlyPrice;
             const isFree = plan.monthlyPrice === 0;
